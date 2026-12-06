@@ -1,0 +1,20 @@
+# Секреты
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Тесты и покрытие
+.coverage
+htmlcov/
+.pytest_cache/
+
+# База данных
+db.sqlite3
+
+# IDE
+.idea/
+.vscode/
+celerybeat-schedule*
