@@ -43,7 +43,10 @@ class Habit(models.Model):
         default=False,
         verbose_name='Публичная привычка',
     )
-
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Дата создания',
+    )
     def __str__(self):
         return f'{self.action} в {self.time} ({self.user.email})'
 
@@ -52,7 +55,4 @@ class Habit(models.Model):
         verbose_name_plural = 'Привычки'
 
 
-created_at = models.DateTimeField(
-    auto_now_add=True,
-    verbose_name='Дата создания',
-)
+

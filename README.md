@@ -27,13 +27,17 @@
     ```
 
 3. Создать файл `.env` в корне (рядом с manage.py):
-    ```
+    
     SECRET_KEY=ваш-секретный-ключ
     DEBUG=True
-    DATABASE_URL=sqlite:///db.sqlite3
-    TELEGRAM_API_TOKEN=токен-бота
-    REDIS_URL=redis://localhost:6379/0
-    ```
+    DB_NAME=habits
+    DB_USER=postgres
+    DB_PASSWORD=ваш-пароль-от-базы
+    DB_HOST=localhost
+    DB_PORT=5432
+    CORS_ALLOWED_ORIGINS=http://localhost:3000
+    CELERY_BROKER_URL=redis://localhost:6379/0
+    TELEGRAM_BOT_TOKEN=токен-вашего-бота
 
 4. Применить миграции и создать суперпользователя:
     ```bash
@@ -49,7 +53,7 @@
 ## Документация API
 
 После запуска доступны:
-- Swagger UI: http://127.0.0.1:8000/api/swagger/
+- Swagger UI: http://127.0.0.1:8000/api/docs/
 - Схема OpenAPI: http://127.0.0.1:8000/api/schema/
 
 ## Основные эндпоинты

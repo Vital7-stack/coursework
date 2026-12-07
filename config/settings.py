@@ -10,11 +10,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Загружаем переменные из .env в корне проекта
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY = "django-insecure-x7kq9m2p4v8w3n6b1c5y9t2r8u4e0s7a3f6h1j9d5l8z2x4c6v8b0n3m5q7w9e1r4t"
+SECRET_KEY = os.getenv('SECRET_KEY')
 
-DEBUG = True  # только для разработки
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    if host.strip()
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
